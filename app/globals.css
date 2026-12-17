@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Brand theme, matched to the IT Construct cards and flyers */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #0e2740;
+  --color-navy-soft: #1b3f60;
+  --color-steel: #24557a;
+  --color-teal: #14698f;
+  --color-cyan: #2fa8d8;
+  --color-sky: #5cd0f5;
+  --color-mist: #eaf4fa;
+  --font-sans: var(--font-brand), Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-navy);
+  font-family: var(--font-brand), Arial, sans-serif;
+}
+
+.bg-blueprint {
+  background-color: var(--color-navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, #386589 0%, #0e2740 85%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+
+/* Motion */
+.cable-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 3.2s ease-in-out 0.3s forwards;
+}
+.cable-pulse {
+  stroke-dasharray: 0.02 0.23;
+  opacity: 0;
+  animation: flow 5s linear 3.5s infinite, appear 0.6s linear 3.5s forwards;
+}
+.wifi-arc {
+  opacity: 0.15;
+  animation: wifi 2.4s ease-in-out infinite;
+}
+.window-light {
+  animation: blink 4s ease-in-out infinite;
+}
+.rise {
+  animation: rise 0.8s ease-out both;
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.reveal {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes flow {
+  to { stroke-dashoffset: -1; }
+}
+@keyframes appear {
+  to { opacity: 1; }
+}
+@keyframes wifi {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+/* Respect visitors who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cable-draw { animation: none; stroke-dashoffset: 0; }
+  .cable-pulse { display: none; }
+  .wifi-arc, .window-light, .rise, .float { animation: none; opacity: 1; }
+  .reveal, .reveal-hidden { transition: none; opacity: 1; transform: none; }
 }

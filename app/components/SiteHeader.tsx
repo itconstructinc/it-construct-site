@@ -1,67 +1,42 @@
-import Image from "next/image";
-import Link from "next/link";
+"use client";
 
-const nav = [
-  { href: "/", label: "Home" },
-  { href: "/business", label: "Business" },
-  { href: "/homeowners", label: "Homeowners" },
-  { href: "/network-engineering", label: "Network Engineering" },
-  { href: "/property-newbuild", label: "Property / New Construction" },
-];
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import MobileMenu from "./MobileMenu";
+import Shield from "./Shield";
+import { NAV, PHONE, PHONE_HREF } from "./site";
 
 export default function SiteHeader() {
+  const pathname = usePathname();
+
   return (
-    <header className="border-b">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-4">
-          <Link href="/" className="flex items-center gap-2">
-            <Image
-              src="/brand/itconstruct-logo-horizontal.png"
-              alt="IT Construct Inc"
-              width={260}
-              height={60}
-              priority
-              className="hidden md:block h-18 lg:h-20 w-auto"
-            />
-            <span className="md:hidden font-semibold tracking-tight">
-              IT Construct
-            </span>
-          </Link>
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
+        <Link href="/" className="group flex items-center gap-3">
+          <Shield className="h-11 w-auto transition-transform duration-300 group-hover:scale-110" />
+          <span className="leading-none">
+            <span className="block whitespace-nowrap text-lg font-extrabold text-white">IT CONSTRUCT</span>
+            <span className="mt-1 block text-[10px] font-bold tracking-[0.6em] text-sky">INC</span>
+          </span>
+        </Link>
 
-          <div className="hidden md:flex flex-col text-sm text-neutral-300">
-            <a
-              href="tel:+19803520113"
-              className="hover:text-neutral-200 transition"
-            >
-              (980) 352-0113
-            </a>
-            <a
-              href="mailto:support@itconstructinc.com"
-              className="hover:text-neutral-200 transition"
-            >
-              support@itconstructinc.com
-            </a>
-          </div>
-        </div>
-
-        <nav className="hidden md:flex gap-6 text-sm text-neutral-500">
-          {nav.map((item) => (
+        <nav className="hidden gap-6 text-sm font-semibold text-white/75 lg:flex">
+          {NAV.slice(1).map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="transition-colors duration-200 hover:text-neutral-200"
+              aria-current={pathname === item.href ? "page" : undefined}
+              className="border-b-2 border-transparent py-1 transition-colors hover:text-white aria-[current=page]:border-sky aria-[current=page]:text-white"
             >
-              {item.label}
+              {item.label === "Property / New Construction" ? "New Construction" : item.label}
             </Link>
           ))}
         </nav>
 
-        <Link
-          href="/request-consultation"
-          className="rounded-xl bg-black px-4 py-2 text-sm font-medium text-white"
-        >
-          Request a Consultation
-        </Link>
+        <a href={PHONE_HREF} className="hidden whitespace-nowrap rounded-xl bg-sky px-4 py-2 text-sm font-bold text-navy transition hover:bg-white lg:block">
+          {PHONE}
+        </a>
+        <MobileMenu />
       </div>
     </header>
   );
