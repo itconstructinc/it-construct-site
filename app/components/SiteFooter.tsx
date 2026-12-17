@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SaveContact from "./SaveContact";
 import Shield from "./Shield";
 import { EMAIL, NAV, PHONE, PHONE_HREF } from "./site";
 
@@ -24,9 +25,10 @@ export default function SiteFooter() {
           <Link href="/request-consultation" className="mt-3 w-fit rounded-xl bg-sky px-5 py-3 font-bold text-navy transition hover:bg-white">
             Request a Consultation
           </Link>
+          <SaveContact className="w-fit rounded-xl border border-white/40 px-5 py-3 font-bold transition hover:border-sky hover:text-sky" />
         </div>
       </div>
-      <p className="border-t border-white/10 py-4 text-center text-xs text-white/60">
+      <p className="border-t border-white/10 pt-4 pb-28 text-center text-xs text-white/60 lg:pb-4">
         © {new Date().getFullYear()} IT Construct Inc.
       </p>
     </footer>

@@ -1,5 +1,6 @@
 import "./globals.css";
 import localFont from "next/font/local";
+import ContactBar from "./components/ContactBar";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 
@@ -30,6 +31,7 @@ export default function RootLayout({
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <ContactBar />
       </body>
     </html>
   );

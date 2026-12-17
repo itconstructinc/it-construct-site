@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import NeedPicker from "./components/NeedPicker";
 import Reveal from "./components/Reveal";
 import Skyline from "./components/Skyline";
 
@@ -41,7 +42,9 @@ export default function Home() {
         <Skyline className="mx-auto mt-6 max-w-5xl" />
       </section>
 
-      <section id="services" className="scroll-mt-20 bg-mist">
+      <NeedPicker />
+
+      <section id="services" className="mt-20 scroll-mt-20 bg-mist">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <Reveal>
             <h2 className="text-center text-3xl font-extrabold md:text-4xl">What can we build for you?</h2>

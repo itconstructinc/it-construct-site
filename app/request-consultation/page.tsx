@@ -3,7 +3,19 @@ export const metadata = {
   description: "Request a consultation for structured cabling, Wi-Fi, cameras, and low-voltage build-outs.",
 };
 
-export default function RequestConsultationPage() {
+const PRESELECT: Record<string, string> = {
+  wifi: "Wi-Fi / access point planning",
+  cameras: "Cameras / NVR readiness",
+  tv: "TV mounting",
+  cabling: "Structured cabling (Cat6/Cat6A)",
+};
+
+export default async function RequestConsultationPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
+  const picked = PRESELECT[(await searchParams).service ?? ""];
   return (
     <div className="bg-mist">
     <div className="rise mx-auto max-w-3xl px-6 py-16">
@@ -41,12 +53,13 @@ export default function RequestConsultationPage() {
         <div>
           <label className="mb-2 block text-sm font-medium">Services needed</label>
           <div className="grid gap-2 sm:grid-cols-2 text-sm">
-            <Check name="services" value="Structured cabling (Cat6/Cat6A)" />
-            <Check name="services" value="Wi-Fi / access point planning" />
-            <Check name="services" value="Cameras / NVR readiness" />
-            <Check name="services" value="MDF/IDF build-outs / racks" />
-            <Check name="services" value="Access control" />
-            <Check name="services" value="Other (describe below)" />
+            <Check name="services" value="Structured cabling (Cat6/Cat6A)" checked={picked === "Structured cabling (Cat6/Cat6A)"} />
+            <Check name="services" value="Wi-Fi / access point planning" checked={picked === "Wi-Fi / access point planning"} />
+            <Check name="services" value="Cameras / NVR readiness" checked={picked === "Cameras / NVR readiness"} />
+            <Check name="services" value="MDF/IDF build-outs / racks" checked={picked === "MDF/IDF build-outs / racks"} />
+            <Check name="services" value="Access control" checked={picked === "Access control"} />
+            <Check name="services" value="TV mounting" checked={picked === "TV mounting"} />
+            <Check name="services" value="Other (describe below)" checked={picked === "Other (describe below)"} />
           </div>
         </div>
 
@@ -105,10 +118,10 @@ function Field({
   );
 }
 
-function Check({ name, value }: { name: string; value: string }) {
+function Check({ name, value, checked }: { name: string; value: string; checked?: boolean }) {
   return (
     <label className="flex items-center gap-2">
-      <input type="checkbox" name={name} value={value} className="h-4 w-4" />
+      <input type="checkbox" name={name} value={value} defaultChecked={checked} className="h-4 w-4" />
       <span>{value}</span>
     </label>
   );
