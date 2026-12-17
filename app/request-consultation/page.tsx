@@ -5,23 +5,24 @@ export const metadata = {
 
 export default function RequestConsultationPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
+    <div className="bg-mist">
+    <div className="rise mx-auto max-w-3xl px-6 py-16">
       <div className="mb-10">
-        <p className="text-sm text-neutral-500">Request a Consultation</p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">
+        <p className="text-xs font-bold uppercase tracking-[0.3em] text-teal">Request a Consultation</p>
+        <h1 className="mt-2 text-4xl font-extrabold tracking-tight">
           Tell us about the project.
         </h1>
         <p className="mt-3 text-neutral-600">
           Share the basics and we’ll follow up to schedule a site walk or call.
         </p>
 
-        <div className="mt-6 rounded-2xl border p-4 text-sm text-neutral-700">
+        <div className="mt-6 rounded-2xl bg-navy p-4 text-sm text-white">
           <strong>Licensed/Bonded</strong> • <strong>Background-checked crews</strong> • Clean installs • Labeled & documented
         </div>
       </div>
 
       <form
-        className="space-y-6 rounded-2xl border p-6"
+        className="space-y-6 rounded-3xl bg-white p-6 shadow-xl md:p-8"
         method="post"
         action="/api/request-consultation"
       >
@@ -55,14 +56,16 @@ export default function RequestConsultationPage() {
             name="details"
             required
             rows={6}
-            className="w-full rounded-xl border px-3 py-2"
+            className="w-full rounded-xl border border-navy/20 bg-white px-3 py-2 outline-none transition focus:border-cyan focus:ring-4 focus:ring-cyan/25"
             placeholder="Square footage / unit count, number of drops, floor count, existing conduit, plans available, etc."
           />
         </div>
 
+        <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
         <button
           type="submit"
-          className="inline-flex w-full items-center justify-center rounded-xl bg-black px-5 py-3 text-white font-medium hover:opacity-90"
+          className="inline-flex w-full items-center justify-center rounded-xl bg-navy px-5 py-4 font-bold text-white transition hover:-translate-y-0.5 hover:bg-teal"
         >
           Submit request
         </button>
@@ -71,7 +74,8 @@ export default function RequestConsultationPage() {
           We typically respond within 1 business day.
         </p>
       </form>
-    </main>
+    </div>
+    </div>
   );
 }
 
@@ -95,7 +99,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="w-full rounded-xl border px-3 py-2"
+        className="w-full rounded-xl border border-navy/20 bg-white px-3 py-2 outline-none transition focus:border-cyan focus:ring-4 focus:ring-cyan/25"
       />
     </div>
   );
