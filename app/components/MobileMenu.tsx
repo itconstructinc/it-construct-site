@@ -28,7 +28,7 @@ export default function MobileMenu() {
           Request a Consultation
         </Link>
         <a href={PHONE_HREF} className="mt-3 rounded-xl border border-white/30 py-3 text-center font-bold text-white">
-          Call or text {PHONE}
+          Call {PHONE}
         </a>
       </nav>
     </details>
